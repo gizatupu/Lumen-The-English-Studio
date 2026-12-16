@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — The English Studio</title>
+<meta name="description" content="Lumen is an illustrated English studio: a searchable dictionary, a deep thesaurus, similes, and interactive lessons, spelling bees and word games." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/main.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b1a17'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23f0b357' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/home" aria-label="Lumen home">
+      <span class="brand-mark">L</span>
+      <span class="brand-text">
+        <strong>Lumen</strong>
+        <em>the English studio</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav-item" href="#/home" data-tab="home">
+        <span class="nav-ico">◈</span><span>Studio</span>
+      </a>
+      <a class="nav-item" href="#/dictionary" data-tab="dictionary">
+        <span class="nav-ico">▤</span><span>Dictionary</span>
+      </a>
+      <a class="nav-item" href="#/similes" data-tab="similes">
+        <span class="nav-ico">≈</span><span>Similes</span>
+      </a>
+      <a class="nav-item" href="#/thesaurus" data-tab="thesaurus">
+        <span class="nav-ico">⇄</span><span>Thesaurus</span>
+      </a>
+      <a class="nav-item" href="#/learn" data-tab="learn">
+        <span class="nav-ico">✎</span><span>Learning</span>
+      </a>
+      <a class="nav-item" href="#/notebook" data-tab="notebook">
+        <span class="nav-ico">✧</span><span>Notebook</span>
+        <span class="nav-badge" id="notebook-count">0</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="streak-card" id="streak-card">
+        <div class="streak-flame">♨</div>
+        <div>
+          <strong id="streak-days">0</strong>
+          <span>day streak</span>
+        </div>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-ico">☾</span><span class="theme-label">Night</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">≡</button>
+      <div class="search-wrap" role="search">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input id="global-search" type="search" placeholder="Search 68,000 words…"
+               autocomplete="off" spellcheck="false" aria-label="Search the dictionary" />
+        <kbd class="search-kbd">/</kbd>
+        <div class="search-results" id="search-results" role="listbox" hidden></div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill xp-pill" title="Experience points">
+          <span class="pill-ico">✦</span><span id="xp-value">0</span><span class="pill-unit">XP</span>
+        </div>
+        <div class="level-ring" id="level-ring" title="Your level">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+            <circle class="ring-fill" id="ring-fill" cx="22" cy="22" r="18"></circle>
+          </svg>
+          <span id="level-num">1</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <a href="#/home" data-tab="home"><span>◈</span>Studio</a>
+  <a href="#/dictionary" data-tab="dictionary"><span>▤</span>Words</a>
+  <a href="#/similes" data-tab="similes"><span>≈</span>Similes</a>
+  <a href="#/thesaurus" data-tab="thesaurus"><span>⇄</span>More</a>
+  <a href="#/learn" data-tab="learn"><span>✎</span>Learn</a>
+</nav>
+
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+<div class="modal-root" id="modal-root" hidden></div>
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<script src="assets/js/core.js"></script>
+<script src="assets/js/dictionary.js"></script>
+<script src="assets/js/similes.js"></script>
+<script src="assets/js/thesaurus.js"></script>
+<script src="assets/js/learn.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

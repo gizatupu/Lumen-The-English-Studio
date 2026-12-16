@@ -1,0 +1,1116 @@
+{
+"themes": [
+"Colour & light",
+"Size & shape",
+"Speed & movement",
+"Strength & power",
+"Cleverness & wit",
+"Feelings & mood",
+"Beauty & appearance",
+"Age & time",
+"Sound & silence",
+"Nature & elements",
+"Animals & creatures",
+"Food & taste",
+"Money & value",
+"Danger & risk",
+"Health & body",
+"Kindness & heart",
+"Sleep & rest",
+"Temper & stubbornness",
+"Memory & mind",
+"Honesty & truth",
+"Freedom & limits",
+"Weight & burden",
+"Heat & cold",
+"Texture & touch"
+],
+"items": [
+{
+"p": "as white as snow",
+"t": "Colour & light",
+"m": "Pure, flawless white.",
+"e": "After the storm the fields were as white as snow."
+},
+{
+"p": "as white as a sheet",
+"t": "Colour & light",
+"m": "Pale with fear or illness.",
+"e": "He went as white as a sheet when he heard the news."
+},
+{
+"p": "as black as coal",
+"t": "Colour & light",
+"m": "Completely dark or dirty.",
+"e": "The cave was as black as coal."
+},
+{
+"p": "as black as pitch",
+"t": "Colour & light",
+"m": "Utterly dark, with no light at all.",
+"e": "The cellar was as black as pitch."
+},
+{
+"p": "as red as a beetroot",
+"t": "Colour & light",
+"m": "Deeply embarrassed or flushed.",
+"e": "She turned as red as a beetroot when her name was called."
+},
+{
+"p": "as red as a poppy",
+"t": "Colour & light",
+"m": "Bright, vivid red.",
+"e": "The hillside was as red as a poppy in June."
+},
+{
+"p": "as brown as a berry",
+"t": "Colour & light",
+"m": "Deeply tanned from the sun.",
+"e": "After the summer he was as brown as a berry."
+},
+{
+"p": "as green as grass",
+"t": "Colour & light",
+"m": "Very green, or completely inexperienced.",
+"e": "The new intern is as green as grass."
+},
+{
+"p": "as blue as the sky",
+"t": "Colour & light",
+"m": "Bright, clear blue.",
+"e": "Her eyes were as blue as the sky in July."
+},
+{
+"p": "as golden as honey",
+"t": "Colour & light",
+"m": "Warm, glowing yellow.",
+"e": "The evening light was as golden as honey."
+},
+{
+"p": "as pale as a ghost",
+"t": "Colour & light",
+"m": "Frighteningly pale.",
+"e": "She stood in the doorway, as pale as a ghost."
+},
+{
+"p": "as bright as a button",
+"t": "Colour & light",
+"m": "Lively, cheerful and intelligent.",
+"e": "The child is as bright as a button."
+},
+{
+"p": "as clear as crystal",
+"t": "Colour & light",
+"m": "Perfectly transparent or easy to understand.",
+"e": "The lake was as clear as crystal."
+},
+{
+"p": "as clear as mud",
+"t": "Colour & light",
+"m": "Deliberately confusing; not clear at all.",
+"e": "His explanation was as clear as mud."
+},
+{
+"p": "as big as a house",
+"t": "Size & shape",
+"m": "Extremely large.",
+"e": "That pumpkin is as big as a house."
+},
+{
+"p": "as tall as a tree",
+"t": "Size & shape",
+"m": "Very tall.",
+"e": "The basketball player is as tall as a tree."
+},
+{
+"p": "as small as a mouse",
+"t": "Size & shape",
+"m": "Tiny and quiet.",
+"e": "She curled up, as small as a mouse."
+},
+{
+"p": "as thin as a rake",
+"t": "Size & shape",
+"m": "Very thin, almost bony.",
+"e": "After the illness he was as thin as a rake."
+},
+{
+"p": "as thin as paper",
+"t": "Size & shape",
+"m": "Extremely thin.",
+"e": "The ice was as thin as paper."
+},
+{
+"p": "as fat as a pig",
+"t": "Size & shape",
+"m": "Very overweight (often rude).",
+"e": "The old cat has grown as fat as a pig."
+},
+{
+"p": "as wide as the ocean",
+"t": "Size & shape",
+"m": "Enormous in extent.",
+"e": "His knowledge is as wide as the ocean."
+},
+{
+"p": "as narrow as a needle",
+"t": "Size & shape",
+"m": "Extremely narrow.",
+"e": "The passage was as narrow as a needle."
+},
+{
+"p": "as round as a ball",
+"t": "Size & shape",
+"m": "Perfectly round.",
+"e": "The moon hung there, as round as a ball."
+},
+{
+"p": "as flat as a pancake",
+"t": "Size & shape",
+"m": "Completely flat.",
+"e": "The tyre was as flat as a pancake."
+},
+{
+"p": "as light as a feather",
+"t": "Size & shape",
+"m": "Extremely light in weight.",
+"e": "The package was as light as a feather."
+},
+{
+"p": "as heavy as lead",
+"t": "Size & shape",
+"m": "Extremely heavy; also used for tired limbs.",
+"e": "My legs felt as heavy as lead after the climb."
+},
+{
+"p": "as fast as lightning",
+"t": "Speed & movement",
+"m": "Extremely fast.",
+"e": "The reply came as fast as lightning."
+},
+{
+"p": "as quick as a flash",
+"t": "Speed & movement",
+"m": "Instantaneous.",
+"e": "She was out of the door as quick as a flash."
+},
+{
+"p": "as fast as a cheetah",
+"t": "Speed & movement",
+"m": "Very fast indeed.",
+"e": "He sprinted away as fast as a cheetah."
+},
+{
+"p": "as slow as a snail",
+"t": "Speed & movement",
+"m": "Extremely slow.",
+"e": "The queue moved as slow as a snail."
+},
+{
+"p": "as slow as molasses in January",
+"t": "Speed & movement",
+"m": "Painfully slow.",
+"e": "Traffic was as slow as molasses in January."
+},
+{
+"p": "like a turtle on its back",
+"t": "Speed & movement",
+"m": "Helpless and slow to recover.",
+"e": "Without his notes he was like a turtle on its back."
+},
+{
+"p": "as swift as a swallow",
+"t": "Speed & movement",
+"m": "Graceful and quick in flight.",
+"e": "The boat cut across the bay, as swift as a swallow."
+},
+{
+"p": "as strong as an ox",
+"t": "Strength & power",
+"m": "Physically very strong.",
+"e": "The farmer was as strong as an ox."
+},
+{
+"p": "as strong as a horse",
+"t": "Strength & power",
+"m": "Robust and powerful.",
+"e": "She works all day and is as strong as a horse."
+},
+{
+"p": "as weak as a kitten",
+"t": "Strength & power",
+"m": "Fragile and without energy.",
+"e": "After the fever he was as weak as a kitten."
+},
+{
+"p": "as tough as nails",
+"t": "Strength & power",
+"m": "Very resilient, hard to defeat.",
+"e": "The old coach is as tough as nails."
+},
+{
+"p": "as hard as iron",
+"t": "Strength & power",
+"m": "Unbreakably strong or unfeeling.",
+"e": "His grip was as hard as iron."
+},
+{
+"p": "as solid as a rock",
+"t": "Strength & power",
+"m": "Dependable and unshakable.",
+"e": "Their friendship is as solid as a rock."
+},
+{
+"p": "as steady as a rock",
+"t": "Strength & power",
+"m": "Calm and reliable under pressure.",
+"e": "Her voice stayed as steady as a rock."
+},
+{
+"p": "like a house of cards",
+"t": "Strength & power",
+"m": "Fragile and ready to collapse.",
+"e": "The plan collapsed like a house of cards."
+},
+{
+"p": "as sharp as a tack",
+"t": "Cleverness & wit",
+"m": "Mentally quick and perceptive.",
+"e": "At ninety, she is still as sharp as a tack."
+},
+{
+"p": "as clever as a fox",
+"t": "Cleverness & wit",
+"m": "Cunning and resourceful.",
+"e": "He negotiated like a man as clever as a fox."
+},
+{
+"p": "as wise as an owl",
+"t": "Cleverness & wit",
+"m": "Quietly wise and experienced.",
+"e": "The old librarian seemed as wise as an owl."
+},
+{
+"p": "as dumb as a box of rocks",
+"t": "Cleverness & wit",
+"m": "Extremely foolish (informal, rude).",
+"e": "The villain was as dumb as a box of rocks."
+},
+{
+"p": "as thick as two short planks",
+"t": "Cleverness & wit",
+"m": "Very stupid (British, informal).",
+"e": "He is as thick as two short planks about money."
+},
+{
+"p": "as mad as a hatter",
+"t": "Cleverness & wit",
+"m": "Wildly eccentric.",
+"e": "The inventor is as mad as a hatter."
+},
+{
+"p": "like a fish out of water",
+"t": "Cleverness & wit",
+"m": "Awkward and out of place.",
+"e": "At the opera he felt like a fish out of water."
+},
+{
+"p": "as easy as pie",
+"t": "Cleverness & wit",
+"m": "Effortless.",
+"e": "The exam was as easy as pie."
+},
+{
+"p": "as easy as ABC",
+"t": "Cleverness & wit",
+"m": "Very simple to learn.",
+"e": "Reading music is as easy as ABC once you begin."
+},
+{
+"p": "like riding a bicycle",
+"t": "Cleverness & wit",
+"m": "A skill you never forget.",
+"e": "Speaking French came back like riding a bicycle."
+},
+{
+"p": "as happy as a lark",
+"t": "Feelings & mood",
+"m": "Delighted and carefree.",
+"e": "She was as happy as a lark all morning."
+},
+{
+"p": "as happy as a clam",
+"t": "Feelings & mood",
+"m": "Content and untroubled.",
+"e": "With a book and a fire he is as happy as a clam."
+},
+{
+"p": "on cloud nine",
+"t": "Feelings & mood",
+"m": "Overjoyed.",
+"e": "After the offer he was on cloud nine."
+},
+{
+"p": "as sad as a wilting flower",
+"t": "Feelings & mood",
+"m": "Visibly drooping with sadness.",
+"e": "She sat by the window, as sad as a wilting flower."
+},
+{
+"p": "as miserable as sin",
+"t": "Feelings & mood",
+"m": "Extremely unhappy.",
+"e": "He looked as miserable as sin in the rain."
+},
+{
+"p": "like a bear with a sore head",
+"t": "Feelings & mood",
+"m": "Irritable and grumpy.",
+"e": "Don't speak to him before coffee; he's like a bear with a sore head."
+},
+{
+"p": "as nervous as a cat on a hot tin roof",
+"t": "Feelings & mood",
+"m": "Extremely agitated.",
+"e": "Waiting for results, she was as nervous as a cat on a hot tin roof."
+},
+{
+"p": "as cool as a cucumber",
+"t": "Feelings & mood",
+"m": "Calm under pressure.",
+"e": "The pilot stayed as cool as a cucumber."
+},
+{
+"p": "as white as death",
+"t": "Feelings & mood",
+"m": "Terrified and drained of colour.",
+"e": "He came in as white as death."
+},
+{
+"p": "as mad as a wet hen",
+"t": "Feelings & mood",
+"m": "Furious (American, informal).",
+"e": "She was as mad as a wet hen about the delay."
+},
+{
+"p": "like a ton of bricks",
+"t": "Feelings & mood",
+"m": "With sudden crushing force.",
+"e": "The news hit me like a ton of bricks."
+},
+{
+"p": "as pleased as Punch",
+"t": "Feelings & mood",
+"m": "Smugly delighted.",
+"e": "He was as pleased as Punch with his new bicycle."
+},
+{
+"p": "as proud as a peacock",
+"t": "Feelings & mood",
+"m": "Showily proud.",
+"e": "She walked in, as proud as a peacock."
+},
+{
+"p": "as jealous as Othello",
+"t": "Feelings & mood",
+"m": "Consumed by suspicion and envy.",
+"e": "He grew as jealous as Othello over nothing."
+},
+{
+"p": "like a weight off my shoulders",
+"t": "Feelings & mood",
+"m": "A sudden relief.",
+"e": "Finishing the exams was like a weight off my shoulders."
+},
+{
+"p": "as jumpy as a grasshopper",
+"t": "Feelings & mood",
+"m": "Restless and easily startled.",
+"e": "By midnight he was as jumpy as a grasshopper."
+},
+{
+"p": "as pretty as a picture",
+"t": "Beauty & appearance",
+"m": "Charmingly attractive.",
+"e": "The village was as pretty as a picture."
+},
+{
+"p": "as fair as a rose",
+"t": "Beauty & appearance",
+"m": "Delicately beautiful.",
+"e": "The bride looked as fair as a rose."
+},
+{
+"p": "as ugly as sin",
+"t": "Beauty & appearance",
+"m": "Extremely unattractive.",
+"e": "The new tower is as ugly as sin."
+},
+{
+"p": "like a diamond in the rough",
+"t": "Beauty & appearance",
+"m": "Valuable but unpolished.",
+"e": "The young singer is a diamond in the rough."
+},
+{
+"p": "as smooth as silk",
+"t": "Beauty & appearance",
+"m": "Soft, flawless, effortless.",
+"e": "Her voice was as smooth as silk."
+},
+{
+"p": "as neat as a pin",
+"t": "Beauty & appearance",
+"m": "Tidy and precise.",
+"e": "The little room was as neat as a pin."
+},
+{
+"p": "as rough as a bear's back",
+"t": "Beauty & appearance",
+"m": "Coarse and unrefined.",
+"e": "His hands were as rough as a bear's back."
+},
+{
+"p": "like a bull in a china shop",
+"t": "Beauty & appearance",
+"m": "Clumsy and careless in a delicate place.",
+"e": "He rearranged the shelves like a bull in a china shop."
+},
+{
+"p": "as old as the hills",
+"t": "Age & time",
+"m": "Extremely old.",
+"e": "That joke is as old as the hills."
+},
+{
+"p": "as young as spring",
+"t": "Age & time",
+"m": "Fresh and new.",
+"e": "Her enthusiasm is as young as spring."
+},
+{
+"p": "as fresh as a daisy",
+"t": "Age & time",
+"m": "Energetic and refreshed.",
+"e": "After a nap she was as fresh as a daisy."
+},
+{
+"p": "like yesterday",
+"t": "Age & time",
+"m": "Vividly recent in memory.",
+"e": "I remember the first day like yesterday."
+},
+{
+"p": "like clockwork",
+"t": "Age & time",
+"m": "With perfect regularity.",
+"e": "The trains run like clockwork."
+},
+{
+"p": "as quick as a wink",
+"t": "Age & time",
+"m": "In an instant.",
+"e": "The afternoon passed as quick as a wink."
+},
+{
+"p": "as quiet as a mouse",
+"t": "Sound & silence",
+"m": "Almost silent, especially to avoid notice.",
+"e": "She crept in as quiet as a mouse."
+},
+{
+"p": "as quiet as the grave",
+"t": "Sound & silence",
+"m": "Deeply, unnaturally silent.",
+"e": "The hall went as quiet as the grave."
+},
+{
+"p": "as loud as thunder",
+"t": "Sound & silence",
+"m": "Overwhelmingly loud.",
+"e": "His laugh is as loud as thunder."
+},
+{
+"p": "like music to my ears",
+"t": "Sound & silence",
+"m": "Extremely welcome to hear.",
+"e": "The words 'you passed' were like music to my ears."
+},
+{
+"p": "as smooth as honey",
+"t": "Sound & silence",
+"m": "Warm, sweet and flattering.",
+"e": "He spoke in a voice as smooth as honey."
+},
+{
+"p": "as clear as a bell",
+"t": "Sound & silence",
+"m": "Pure and easy to hear.",
+"e": "Her singing was as clear as a bell."
+},
+{
+"p": "as free as a bird",
+"t": "Nature & elements",
+"m": "Completely unrestricted.",
+"e": "On holiday she felt as free as a bird."
+},
+{
+"p": "as busy as a bee",
+"t": "Nature & elements",
+"m": "Constantly active.",
+"e": "The market was as busy as a bee."
+},
+{
+"p": "as gentle as a lamb",
+"t": "Nature & elements",
+"m": "Soft-natured and harmless.",
+"e": "The huge dog is as gentle as a lamb."
+},
+{
+"p": "as cold as ice",
+"t": "Nature & elements",
+"m": "Freezing, or emotionally distant.",
+"e": "Her reply was as cold as ice."
+},
+{
+"p": "as hot as an oven",
+"t": "Nature & elements",
+"m": "Extremely hot.",
+"e": "The attic was as hot as an oven."
+},
+{
+"p": "as dry as a bone",
+"t": "Nature & elements",
+"m": "Completely without moisture.",
+"e": "The riverbed was as dry as a bone."
+},
+{
+"p": "as wet as a drowned rat",
+"t": "Nature & elements",
+"m": "Soaked through.",
+"e": "He came home as wet as a drowned rat."
+},
+{
+"p": "as fresh as the morning air",
+"t": "Nature & elements",
+"m": "Crisp and invigorating.",
+"e": "The breeze was as fresh as the morning air."
+},
+{
+"p": "as wild as the wind",
+"t": "Nature & elements",
+"m": "Uncontrollable and reckless.",
+"e": "The children ran as wild as the wind."
+},
+{
+"p": "as deep as the sea",
+"t": "Nature & elements",
+"m": "Profound and unfathomable.",
+"e": "Her patience is as deep as the sea."
+},
+{
+"p": "like a storm in a teacup",
+"t": "Nature & elements",
+"m": "A great fuss about something trivial.",
+"e": "The whole argument was a storm in a teacup."
+},
+{
+"p": "as changeable as the weather",
+"t": "Nature & elements",
+"m": "Unpredictable from moment to moment.",
+"e": "His moods are as changeable as the weather."
+},
+{
+"p": "as hard as stone",
+"t": "Nature & elements",
+"m": "Unfeeling or unbreakable.",
+"e": "Her expression was as hard as stone."
+},
+{
+"p": "as soft as clay",
+"t": "Nature & elements",
+"m": "Easily shaped or persuaded.",
+"e": "The young mind is as soft as clay."
+},
+{
+"p": "as sly as a fox",
+"t": "Animals & creatures",
+"m": "Cunning and hard to catch.",
+"e": "The salesman was as sly as a fox."
+},
+{
+"p": "as brave as a lion",
+"t": "Animals & creatures",
+"m": "Fearless.",
+"e": "The firefighter was as brave as a lion."
+},
+{
+"p": "as timid as a rabbit",
+"t": "Animals & creatures",
+"m": "Easily frightened.",
+"e": "He was as timid as a rabbit in the interview."
+},
+{
+"p": "as stubborn as a mule",
+"t": "Animals & creatures",
+"m": "Impossible to persuade.",
+"e": "My brother is as stubborn as a mule."
+},
+{
+"p": "as blind as a bat",
+"t": "Animals & creatures",
+"m": "Unable to see well; also used for refusing to notice.",
+"e": "Without my glasses I am as blind as a bat."
+},
+{
+"p": "as busy as a beaver",
+"t": "Animals & creatures",
+"m": "Industrious and nonstop.",
+"e": "She has been as busy as a beaver all week."
+},
+{
+"p": "as hungry as a wolf",
+"t": "Animals & creatures",
+"m": "Ravenously hungry.",
+"e": "After swimming we were as hungry as wolves."
+},
+{
+"p": "as slippery as an eel",
+"t": "Animals & creatures",
+"m": "Hard to hold or to pin down.",
+"e": "The witness was as slippery as an eel."
+},
+{
+"p": "as dead as a doornail",
+"t": "Animals & creatures",
+"m": "Completely lifeless; utterly finished.",
+"e": "The battery is as dead as a doornail."
+},
+{
+"p": "like a moth to a flame",
+"t": "Animals & creatures",
+"m": "Irresistibly drawn to something harmful.",
+"e": "He returns to that casino like a moth to a flame."
+},
+{
+"p": "like a duck to water",
+"t": "Animals & creatures",
+"m": "Naturally at ease.",
+"e": "She took to teaching like a duck to water."
+},
+{
+"p": "like a fish in water",
+"t": "Animals & creatures",
+"m": "Perfectly comfortable and skilled.",
+"e": "On stage he is like a fish in water."
+},
+{
+"p": "like a bull at a gate",
+"t": "Animals & creatures",
+"m": "Rushing in without thinking.",
+"e": "He charged at the problem like a bull at a gate."
+},
+{
+"p": "as graceful as a swan",
+"t": "Animals & creatures",
+"m": "Elegant in movement.",
+"e": "The dancer was as graceful as a swan."
+},
+{
+"p": "as playful as a puppy",
+"t": "Animals & creatures",
+"m": "Full of cheerful energy.",
+"e": "The toddler was as playful as a puppy."
+},
+{
+"p": "like a lamb to the slaughter",
+"t": "Animals & creatures",
+"m": "Going innocently toward disaster.",
+"e": "He walked into the meeting like a lamb to the slaughter."
+},
+{
+"p": "as sweet as sugar",
+"t": "Food & taste",
+"m": "Very sweet, or very kind.",
+"e": "Her message was as sweet as sugar."
+},
+{
+"p": "as sour as vinegar",
+"t": "Food & taste",
+"m": "Bitter in taste or temper.",
+"e": "His mood was as sour as vinegar."
+},
+{
+"p": "as bitter as gall",
+"t": "Food & taste",
+"m": "Deeply resentful.",
+"e": "The defeat tasted as bitter as gall."
+},
+{
+"p": "as nutty as a fruitcake",
+"t": "Food & taste",
+"m": "Completely crazy (informal).",
+"e": "The plan is as nutty as a fruitcake."
+},
+{
+"p": "as flat as a pancake",
+"t": "Food & taste",
+"m": "Lacking fizz or excitement.",
+"e": "The party was as flat as a pancake."
+},
+{
+"p": "as crisp as a biscuit",
+"t": "Food & taste",
+"m": "Dry and crunchy.",
+"e": "The sheets were as crisp as a biscuit."
+},
+{
+"p": "as rich as chocolate",
+"t": "Food & taste",
+"m": "Luxuriously deep.",
+"e": "The coffee was as rich as chocolate."
+},
+{
+"p": "like warm bread",
+"t": "Food & taste",
+"m": "Comforting and welcome.",
+"e": "Her welcome was like warm bread on a cold day."
+},
+{
+"p": "as rich as Croesus",
+"t": "Money & value",
+"m": "Fabulously wealthy.",
+"e": "The collector is as rich as Croesus."
+},
+{
+"p": "as poor as a church mouse",
+"t": "Money & value",
+"m": "Extremely poor.",
+"e": "After the trip they were as poor as church mice."
+},
+{
+"p": "worth its weight in gold",
+"t": "Money & value",
+"m": "Extremely valuable.",
+"e": "A good editor is worth her weight in gold."
+},
+{
+"p": "as cheap as chips",
+"t": "Money & value",
+"m": "Very inexpensive.",
+"e": "The tickets were as cheap as chips."
+},
+{
+"p": "as dear as diamonds",
+"t": "Money & value",
+"m": "Extremely expensive.",
+"e": "Those seats are as dear as diamonds."
+},
+{
+"p": "like money down the drain",
+"t": "Money & value",
+"m": "Completely wasted.",
+"e": "The repairs were like money down the drain."
+},
+{
+"p": "as dangerous as a rattlesnake",
+"t": "Danger & risk",
+"m": "Very hazardous.",
+"e": "That shortcut is as dangerous as a rattlesnake."
+},
+{
+"p": "like walking on thin ice",
+"t": "Danger & risk",
+"m": "In a risky, unstable situation.",
+"e": "Discussing his salary felt like walking on thin ice."
+},
+{
+"p": "like a time bomb",
+"t": "Danger & risk",
+"m": "A hidden threat ready to explode.",
+"e": "The old wiring is like a time bomb."
+},
+{
+"p": "as safe as houses",
+"t": "Danger & risk",
+"m": "Completely secure.",
+"e": "Your money is as safe as houses here."
+},
+{
+"p": "like a deer in the headlights",
+"t": "Danger & risk",
+"m": "Frozen by shock.",
+"e": "He stood there like a deer in the headlights."
+},
+{
+"p": "as fit as a fiddle",
+"t": "Health & body",
+"m": "In excellent condition.",
+"e": "At seventy she is as fit as a fiddle."
+},
+{
+"p": "as sick as a dog",
+"t": "Health & body",
+"m": "Very unwell.",
+"e": "He was as sick as a dog all night."
+},
+{
+"p": "as healthy as a horse",
+"t": "Health & body",
+"m": "Robust and strong.",
+"e": "The baby is as healthy as a horse."
+},
+{
+"p": "as pale as death",
+"t": "Health & body",
+"m": "Ghostly pale.",
+"e": "The patient lay as pale as death."
+},
+{
+"p": "as blind as a mole",
+"t": "Health & body",
+"m": "Very short-sighted.",
+"e": "Without my lenses I am as blind as a mole."
+},
+{
+"p": "as kind as a saint",
+"t": "Kindness & heart",
+"m": "Extremely generous and forgiving.",
+"e": "The nurse was as kind as a saint."
+},
+{
+"p": "as good as gold",
+"t": "Kindness & heart",
+"m": "Perfectly behaved.",
+"e": "The children were as good as gold."
+},
+{
+"p": "as gentle as a dove",
+"t": "Kindness & heart",
+"m": "Peaceful and tender.",
+"e": "She spoke, as gentle as a dove."
+},
+{
+"p": "as cold as a fish",
+"t": "Kindness & heart",
+"m": "Unemotional and unfriendly.",
+"e": "His handshake was as cold as a fish."
+},
+{
+"p": "as hard as flint",
+"t": "Kindness & heart",
+"m": "Unyielding and unsympathetic.",
+"e": "The landlord's heart was as hard as flint."
+},
+{
+"p": "asleep as a log",
+"t": "Sleep & rest",
+"m": "Deeply and heavily asleep.",
+"e": "By nine he was asleep as a log."
+},
+{
+"p": "as tired as a dog",
+"t": "Sleep & rest",
+"m": "Completely exhausted.",
+"e": "After the night shift I was as tired as a dog."
+},
+{
+"p": "like a baby",
+"t": "Sleep & rest",
+"m": "Sleeping peacefully.",
+"e": "She slept like a baby through the storm."
+},
+{
+"p": "as drowsy as a dormouse",
+"t": "Sleep & rest",
+"m": "Sleepy and slow.",
+"e": "The warm room made us as drowsy as dormice."
+},
+{
+"p": "as cross as two sticks",
+"t": "Temper & stubbornness",
+"m": "Very annoyed (British).",
+"e": "He was as cross as two sticks about the noise."
+},
+{
+"p": "as stubborn as a rock",
+"t": "Temper & stubbornness",
+"m": "Immovable in opinion.",
+"e": "On this point she is as stubborn as a rock."
+},
+{
+"p": "as fiery as a volcano",
+"t": "Temper & stubbornness",
+"m": "Explosively angry.",
+"e": "His temper is as fiery as a volcano."
+},
+{
+"p": "as patient as Job",
+"t": "Temper & stubbornness",
+"m": "Endlessly forbearing.",
+"e": "The teacher was as patient as Job."
+},
+{
+"p": "like a sieve",
+"t": "Memory & mind",
+"m": "Unable to retain information.",
+"e": "My memory is like a sieve these days."
+},
+{
+"p": "as sharp as a razor",
+"t": "Memory & mind",
+"m": "Extremely quick and precise.",
+"e": "Her recall is as sharp as a razor."
+},
+{
+"p": "like an elephant",
+"t": "Memory & mind",
+"m": "Never forgetting.",
+"e": "He remembers every slight, like an elephant."
+},
+{
+"p": "like a broken record",
+"t": "Memory & mind",
+"m": "Repeating the same thing endlessly.",
+"e": "He sounds like a broken record about the rules."
+},
+{
+"p": "as straight as an arrow",
+"t": "Honesty & truth",
+"m": "Honest and direct.",
+"e": "Her answers were as straight as an arrow."
+},
+{
+"p": "as crooked as a dog's hind leg",
+"t": "Honesty & truth",
+"m": "Dishonest and untrustworthy.",
+"e": "The deal was as crooked as a dog's hind leg."
+},
+{
+"p": "as good as your word",
+"t": "Honesty & truth",
+"m": "Reliable in keeping promises.",
+"e": "He is as good as his word."
+},
+{
+"p": "like an open book",
+"t": "Honesty & truth",
+"m": "Completely transparent.",
+"e": "His face is like an open book."
+},
+{
+"p": "like a caged bird",
+"t": "Freedom & limits",
+"m": "Trapped and longing to escape.",
+"e": "In that office she felt like a caged bird."
+},
+{
+"p": "as free as the wind",
+"t": "Freedom & limits",
+"m": "Boundless and unconstrained.",
+"e": "The cyclists rode as free as the wind."
+},
+{
+"p": "like a chain around the neck",
+"t": "Freedom & limits",
+"m": "A heavy, inescapable burden.",
+"e": "The debt was like a chain around his neck."
+},
+{
+"p": "like a millstone",
+"t": "Weight & burden",
+"m": "A crushing responsibility.",
+"e": "The secret hung on him like a millstone."
+},
+{
+"p": "like carrying the world on your shoulders",
+"t": "Weight & burden",
+"m": "Bearing an impossible load.",
+"e": "As manager he feels like he is carrying the world on his shoulders."
+},
+{
+"p": "as cold as a stone",
+"t": "Heat & cold",
+"m": "Chilly and unresponsive.",
+"e": "The room was as cold as a stone."
+},
+{
+"p": "as warm as toast",
+"t": "Heat & cold",
+"m": "Cosily warm.",
+"e": "Tucked in bed, he was as warm as toast."
+},
+{
+"p": "as freezing as the Arctic",
+"t": "Heat & cold",
+"m": "Bitterly cold.",
+"e": "The wind was as freezing as the Arctic."
+},
+{
+"p": "as soft as velvet",
+"t": "Texture & touch",
+"m": "Smooth and luxurious.",
+"e": "The moss was as soft as velvet."
+},
+{
+"p": "as smooth as glass",
+"t": "Texture & touch",
+"m": "Perfectly even.",
+"e": "The lake was as smooth as glass."
+},
+{
+"p": "as sticky as glue",
+"t": "Texture & touch",
+"m": "Adhesive and clinging.",
+"e": "The floor was as sticky as glue."
+},
+{
+"p": "as rough as sandpaper",
+"t": "Texture & touch",
+"m": "Coarse to the touch, or harsh in manner.",
+"e": "His voice was as rough as sandpaper."
+},
+{
+"p": "as sharp as a needle",
+"t": "Texture & touch",
+"m": "Piercingly pointed or perceptive.",
+"e": "The criticism was as sharp as a needle."
+},
+{
+"p": "like a rocket",
+"t": "Speed & movement",
+"m": "With explosive speed.",
+"e": "The price went up like a rocket."
+},
+{
+"p": "like a snail's pace",
+"t": "Speed & movement",
+"m": "Extremely slowly.",
+"e": "Progress came at a snail's pace."
+},
+{
+"p": "like a yo-yo",
+"t": "Speed & movement",
+"m": "Going up and down repeatedly.",
+"e": "His weight goes up and down like a yo-yo."
+},
+{
+"p": "like a whirlwind",
+"t": "Speed & movement",
+"m": "Fast, energetic and chaotic.",
+"e": "She cleaned the kitchen like a whirlwind."
+},
+{
+"p": "like a shadow",
+"t": "Speed & movement",
+"m": "Following closely and silently.",
+"e": "The dog followed him like a shadow."
+},
+{
+"p": "like clockwork",
+"t": "Speed & movement",
+"m": "With flawless regularity.",
+"e": "The ceremony ran like clockwork."
+}
+]
+}
