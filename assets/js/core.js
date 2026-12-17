@@ -44,6 +44,7 @@ const L = (() => {
     bar.querySelector("[data-reload]").addEventListener("click", () => location.reload());
     bar.querySelector("[data-dismiss]").addEventListener("click", () => bar.remove());
     document.body.appendChild(bar);
+    setTimeout(() => bar.remove(), 12000);
   }
 
   window.addEventListener("error", (e) => surfaceError(e.message || e.error));
@@ -561,6 +562,7 @@ const L = (() => {
     const view = document.getElementById("view");
     if (!view) return;
     const fn = routes[route.tab] || routes.home;
+    if (!fn) return;
     view.classList.remove("view-enter");
     void view.offsetWidth;
     view.classList.add("view-enter");
@@ -578,6 +580,8 @@ const L = (() => {
     if (location.hash === "#" + path) render();
     else location.hash = path;
   }
+
+  window.addEventListener("hashchange", () => { render(); });
 
   /* -------------------------------------------------------------- notebook */
   function inNotebook(word) { return state.notebook.some((n) => n.w === word); }

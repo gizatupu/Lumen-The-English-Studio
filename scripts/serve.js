@@ -61,9 +61,12 @@ const server = createServer((req, res) => {
   const type = TYPES[ext] || "application/octet-stream";
   const gzip = COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
 
+  // Code and markup must revalidate on every load: a stale core.js next to a fresh
+  // index.html is exactly how an app ends up on screen but deaf to clicks.
+  const code = ext === ".html" || ext === ".css" || ext === ".js";
   const headers = {
     "Content-Type": type,
-    "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400",
+    "Cache-Control": code ? "no-cache, must-revalidate" : "public, max-age=604800, immutable",
     "Access-Control-Allow-Origin": "*",
     Vary: "Accept-Encoding",
   };

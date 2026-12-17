@@ -120,7 +120,10 @@ public class MainActivity extends Activity {
         if (mime == null) mime = "application/octet-stream";
         boolean textual = mime.startsWith("text/") || mime.endsWith("json") || mime.endsWith("javascript");
         Map<String, String> headers = new HashMap<>();
-        headers.put("Cache-Control", ext.equals("html") ? "no-cache" : "max-age=86400");
+        // Code must revalidate: a cached core.js from an older install would leave the
+        // new index.html talking to a deaf bundle after an app update.
+        boolean code = ext.equals("html") || ext.equals("css") || ext.equals("js");
+        headers.put("Cache-Control", code ? "no-cache, must-revalidate" : "max-age=604800");
         return new WebResourceResponse(mime, textual ? "utf-8" : null, 200, "OK", headers, in);
     }
 

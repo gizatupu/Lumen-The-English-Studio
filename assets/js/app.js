@@ -301,7 +301,6 @@
       console.warn("static data failed", e);
     }
     L.renderXp();
-    window.addEventListener("hashchange", L.render);
     if (!location.hash) location.hash = "#/home";
     L.render();
 

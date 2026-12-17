@@ -1105,8 +1105,9 @@ html[data-theme="dark"] .btn-amber { color: #1b1915; }
 
 /* error surface — a failure should be readable, not a frozen page */
 .error-bar {
-  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+  position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top));
   transform: translateX(-50%); z-index: 300;
+  pointer-events: none; /* visible, but never in the way of navigation */
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   max-width: min(680px, calc(100vw - 32px));
   padding: 12px 14px; border-radius: 14px;
@@ -1115,7 +1116,7 @@ html[data-theme="dark"] .btn-amber { color: #1b1915; }
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55);
 }
 .error-bar span { flex: 1 1 240px; }
-.error-bar .btn { background: rgba(255, 255, 255, .12); color: var(--paper); border-color: transparent; }
+.error-bar .btn { background: rgba(255, 255, 255, .12); color: var(--paper); border-color: transparent; pointer-events: auto; }
 .error-bar .btn-ghost { background: transparent; }
 
 /* long lists: keep off-screen rows out of layout and paint */
