@@ -16,7 +16,8 @@ import subprocess
 import sys
 import threading
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# SMOKE_ROOT lets the same checks run against the bytes inside the APK
+ROOT = os.environ.get("SMOKE_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROBE = "_smoke.html"
 NAV = ["Dictionary", "Thesaurus", "Similes", "Learning", "Notebook"]
 
