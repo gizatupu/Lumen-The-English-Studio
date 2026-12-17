@@ -48,13 +48,41 @@ Sources: [WordNet 3.0](https://wordnet.princeton.edu/), CMU Pronouncing Dictiona
 [wordfreq](https://github.com/rspeer/wordfreq), Wikipedia/Wikimedia Commons,
 [Free Dictionary API](https://dictionaryapi.dev/). Images are credited in the caption.
 
+## Android app
+
+`Lumen.apk` is the whole studio wrapped in a single WebView. It runs fully offline —
+the site ships in the APK and is served to the WebView from a private `https://lumen.local`
+origin so `fetch`, `localStorage` and the clipboard behave exactly as they do on a server.
+
+```bash
+adb install -r Lumen.apk        # or copy the file to the phone and tap it
+```
+
+- package `app.lumen.studio`, version 1.0, `minSdk 21`, `targetSdk 34`, ~9 MB
+- bundled assets: the site, all 68k entries, the enrichment shards and self-hosted fonts
+- the hardware back button walks the in-app history; links to other sites open in the browser
+- the in-app theme toggle also repaints the status and navigation bars
+
+Rebuild it with the script (no Gradle needed — `aapt2` + `javac` + `d8` + `apksigner`):
+
+```bash
+JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/android-sdk \
+  android/build.sh            # needs platform 34 and build-tools 34.0.0
+python3 android/verify.py     # every URL the app fetches resolves inside the APK
+```
+
+The debug key lives at `android/lumen-debug.jks` (password `lumen-studio`); keep it to keep
+app updates installable over the previous build.
+
 ## Layout
 
 ```
 index.html            app shell
 assets/css/main.css   design system
+assets/css/fonts.css  self-hosted Fraunces / Instrument Sans / JetBrains Mono
 assets/js/            core (state, router, audio) + one module per section
 data/                 generated JSON
 scripts/              data builders and curated content
+android/              WebView shell: manifest, activity, icons, build + verify scripts
 serve.py              gzip static server
 ```

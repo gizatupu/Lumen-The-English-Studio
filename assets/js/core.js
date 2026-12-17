@@ -549,6 +549,13 @@ const L = (() => {
   }
 
   /* ------------------------------------------------------------------ boot */
+  // The Android shell mirrors the in-app theme so the status bar never clashes.
+  function syncShell(dark) {
+    try {
+      window.LumenAndroid?.setTheme(dark);
+    } catch (e) { /* running in a plain browser */ }
+  }
+
   function init() {
     touchStreak();
     const savedTheme = state.theme || (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -559,12 +566,14 @@ const L = (() => {
       if (tBtn) tBtn.innerHTML = `<span class="theme-ico">${dark ? "☀" : "☾"}</span><span class="theme-label">${dark ? "Day" : "Night"}</span>`;
     };
     paintToggle();
+    syncShell(savedTheme === "dark");
     tBtn?.addEventListener("click", () => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = next;
       state.theme = next;
       save();
       paintToggle();
+      syncShell(next === "dark");
     });
     renderXp();
   }
