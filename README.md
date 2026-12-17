@@ -28,6 +28,18 @@ the port. Any static file server works too — there is no build step.
 
 Everything is client-side: no accounts, no server state, progress lives in `localStorage`.
 
+## Keeping it responsive
+
+- Search walks the frequency-ordered index and stops at the first good matches; typo
+  tolerance only compares words of a similar length that start with the same letter, and
+  gives up after a bounded number of attempts (`slip()` also catches swapped pairs).
+- The dictionary paints the entry first — one letter shard — and fills the list when the
+  index arrives. Lists render 120 rows at a time and off-screen rows skip layout.
+- The index is warmed in an idle callback after the first screen, so the first keystroke
+  in the search box is instant.
+- Failures surface as a dismissible bar with a reload button, and a watchdog replaces the
+  boot splash with a retry card after 15 seconds.
+
 ## Design
 
 - Type: **Fraunces** (display), **Instrument Sans** (body), **JetBrains Mono** (IPA and data).
@@ -59,9 +71,10 @@ origin so `fetch`, `localStorage` and the clipboard behave exactly as they do on
 adb install -r Lumen.apk        # or copy the file to the phone and tap it
 ```
 
-- package `app.lumen.studio`, version 1.0, `minSdk 21`, `targetSdk 34`, ~9 MB
+- package `app.lumen.studio`, version 1.1, `minSdk 21`, `targetSdk 34`, ~9 MB
 - bundled assets: the site, all 68k entries, the enrichment shards and self-hosted fonts
 - the hardware back button walks the in-app history; links to other sites open in the browser
+- a failed first paint shows a retry page instead of a blank screen, and a dead renderer is rebuilt
 - the in-app theme toggle also repaints the status and navigation bars
 
 Rebuild it with the script (no Gradle needed — `aapt2` + `javac` + `d8` + `apksigner`):

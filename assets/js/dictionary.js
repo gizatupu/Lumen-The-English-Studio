@@ -9,7 +9,7 @@
     lvl: "",
     selected: null,
     sort: "freq",
-    listLimit: 240,
+    listLimit: 120,
     index: null,
   };
 
@@ -175,26 +175,41 @@
     </div>`;
   }
 
+  let azCache = null;
+
+  function azOrdered() {
+    if (!azCache) {
+      azCache = view.index.slice().sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    }
+    return azCache;
+  }
+
   function filtered() {
     if (!view.index) return [];
     const q = view.q.trim().toLowerCase();
-    let rows = view.index;
-    if (q) {
-      const starts = [], contains = [];
-      for (const r of rows) {
-        const w = r[0];
-        if (w.startsWith(q)) starts.push(r);
-        else if (w.includes(q)) contains.push(r);
-        if (starts.length > 600) break;
+    const browsing = Boolean(q || view.letter || view.pos || view.lvl);
+    const source = view.sort === "az" ? azOrdered() : view.index;
+    const hits = [];
+    const contains = [];
+
+    for (const row of source) {
+      const w = row[0];
+      if (view.letter && w[0] !== view.letter) continue;
+      if (view.pos && row[2].indexOf(view.pos) === -1) continue;
+      if (view.lvl && row[5] !== view.lvl) continue;
+      if (!browsing && !(row[3] === 0 || row[3] > 150)) continue;
+      if (q) {
+        if (w.startsWith(q)) {
+          hits.push(row);
+          if (hits.length > 600) break;
+        } else if (w.includes(q) && contains.length < 300) {
+          contains.push(row);
+        }
+        continue;
       }
-      rows = starts.concat(contains);
+      hits.push(row);
     }
-    if (view.letter) rows = rows.filter((r) => r[0][0] === view.letter);
-    if (view.pos) rows = rows.filter((r) => r[2].includes(view.pos));
-    if (view.lvl) rows = rows.filter((r) => r[5] === view.lvl);
-    if (!q && !view.letter && !view.pos && !view.lvl) rows = rows.filter((r) => r[3] === 0 || r[3] > 150);
-    if (view.sort === "az") rows = rows.slice().sort((a, b) => a[0].localeCompare(b[0]));
-    return rows;
+    return q ? hits.concat(contains) : hits;
   }
 
   function renderList(container) {
@@ -208,7 +223,7 @@
     }
     listEl.innerHTML = shown.map(rowHtml).join("") +
       (rows.length > shown.length
-        ? `<button class="btn btn-sm btn-ghost" style="width:100%;margin-top:8px" data-more>Load ${Math.min(240, rows.length - shown.length)} more · ${(rows.length - shown.length).toLocaleString()} left</button>`
+        ? `<button class="btn btn-sm btn-ghost" style="width:100%;margin-top:8px" data-more>Load ${Math.min(120, rows.length - shown.length)} more · ${(rows.length - shown.length).toLocaleString()} left</button>`
         : "");
     listEl.querySelectorAll(".word-row").forEach((el) => {
       el.addEventListener("click", () => {
@@ -218,7 +233,7 @@
       });
     });
     listEl.querySelector("[data-more]")?.addEventListener("click", () => {
-      view.listLimit += 240;
+      view.listLimit += 120;
       renderList(container);
     });
     const countEl = container.querySelector("[data-count]");
@@ -290,67 +305,71 @@
     const qEl = root.querySelector("#dict-q");
     qEl.addEventListener("input", debounce(() => {
       view.q = qEl.value;
-      view.listLimit = 240;
+      view.listLimit = 120;
       renderList(root);
     }, 160));
     root.querySelectorAll("[data-pos]").forEach((b) =>
       b.addEventListener("click", () => {
         view.pos = b.dataset.pos;
         root.querySelectorAll("[data-pos]").forEach((x) => x.classList.toggle("on", x === b));
-        view.listLimit = 240;
+        view.listLimit = 120;
         renderList(root);
       })
     );
     root.querySelector("#sort-filter").addEventListener("change", (e) => {
       view.sort = e.target.value;
-      view.listLimit = 240;
+      view.listLimit = 120;
       renderList(root);
     });
     root.querySelector("#lvl-filter").addEventListener("change", (e) => {
       view.lvl = e.target.value;
-      view.listLimit = 240;
+      view.listLimit = 120;
       renderList(root);
     });
     root.querySelectorAll("[data-l]").forEach((el) =>
       el.addEventListener("click", () => {
         view.letter = el.dataset.l;
         root.querySelectorAll("[data-l]").forEach((x) => x.classList.toggle("on", x === el));
-        view.listLimit = 240;
+        view.listLimit = 120;
         renderList(root);
       })
     );
 
-    try {
-      view.index = await L.loadIndex();
-    } catch (e) {
-      root.querySelector("[data-panel]").innerHTML = `<div class="empty"><span class="ei">⚠</span>Could not load the dictionary data.<br><span class="small">Make sure the app is served over HTTP (not opened as a file).</span></div>`;
-      return;
-    }
-    renderList(root);
-
     const panel = root.querySelector("[data-panel]");
     const target = route.params.w;
-    if (target) {
-      panel.innerHTML = `<div class="card pad"><div class="loading-bar"><i></i></div></div>`;
-      const entry = await L.getEntry(target);
-      if (entry) {
-        await renderEntry(panel, entry);
+    const seeds = ["serendipity", "lucid", "wander", "resilience", "ephemeral", "solace", "tender", "vivid", "quiet", "glimmer"];
+    const seed = target || seeds[Math.floor(Date.now() / 864e5) % seeds.length];
+
+    // The entry needs one letter shard, the list needs the whole index: show the entry first.
+    const entryTask = (async () => {
+      panel.innerHTML = `<div class="card pad"><div class="loading-bar"><i></i></div><p class="muted small" style="margin-top:14px">Turning to “${esc(seed)}”…</p></div>`;
+      const entry = await L.getEntry(seed);
+      if (!entry) {
+        if (target) {
+          panel.innerHTML = `<div class="empty"><span class="ei">⌕</span>“${esc(target)}” is not in the dictionary.<br><span class="small">Check the spelling, or try the search box above.</span></div>`;
+        } else {
+          panel.innerHTML = `<div class="empty"><span class="ei">⌕</span>Pick a word from the list.</div>`;
+        }
+        return;
+      }
+      await renderEntry(panel, entry);
+      if (target) {
         L.noteWordView();
         L.state.lastWord = entry.w;
         L.save();
-        const row = root.querySelector(`.word-row[data-w="${CSS.escape(target.toLowerCase())}"]`);
-        if (row) row.classList.add("on");
-      } else {
-        panel.innerHTML = `<div class="empty"><span class="ei">⌕</span>“${esc(target)}” is not in the dictionary.<br><span class="small">Check the spelling, or try the search box above.</span></div>`;
       }
-    } else {
-      // suggested entry: a curated common word, deterministic by day
-      const day = Math.floor(Date.now() / 864e5);
-      const seeds = ["serendipity", "lucid", "wander", "resilience", "ephemeral", "solace", "tender", "vivid", "quiet", "glimmer"];
-      const seed = seeds[day % seeds.length];
-      const entry = await L.getEntry(seed);
-      if (entry) await renderEntry(panel, entry);
+    })();
+
+    try {
+      view.index = await L.loadIndex();
+    } catch (e) {
+      panel.innerHTML = `<div class="empty"><span class="ei">⚠</span>Could not load the dictionary data.<br><span class="small">Make sure the app is served over HTTP (not opened as a file).</span></div>`;
+      return;
     }
+    renderList(root);
+    const row = root.querySelector(`.word-row[data-w="${CSS.escape(seed.toLowerCase())}"]`);
+    if (row) row.classList.add("on");
+    await entryTask;
   }
 
   L.register("dictionary", page);

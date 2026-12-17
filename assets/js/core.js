@@ -31,6 +31,24 @@ const L = (() => {
     if (raw) state = Object.assign(defaults(), JSON.parse(raw));
   } catch (e) { /* ignore corrupt storage */ }
 
+  /* ---------------------------------------------------------- error surface */
+  function surfaceError(message) {
+    if (typeof document === "undefined" || !document.body || document.getElementById("lumen-error")) return;
+    const text = String((message && message.message) || message || "unknown error").slice(0, 160);
+    const bar = document.createElement("div");
+    bar.id = "lumen-error";
+    bar.className = "error-bar";
+    bar.innerHTML = `<span>Something went wrong — ${esc(text)}</span>
+      <button class="btn btn-sm" data-reload>Reload</button>
+      <button class="btn btn-sm btn-ghost" data-dismiss aria-label="Dismiss">✕</button>`;
+    bar.querySelector("[data-reload]").addEventListener("click", () => location.reload());
+    bar.querySelector("[data-dismiss]").addEventListener("click", () => bar.remove());
+    document.body.appendChild(bar);
+  }
+
+  window.addEventListener("error", (e) => surfaceError(e.message || e.error));
+  window.addEventListener("unhandledrejection", (e) => surfaceError(e.reason));
+
   let saveTimer = null;
   function save() {
     clearTimeout(saveTimer);
@@ -444,16 +462,65 @@ const L = (() => {
     const idx = await loadIndex();
     const query = q.toLowerCase().trim();
     if (!query) return [];
-    const starts = [], contains = [], fuzzy = [];
+
+    // The index is ordered by frequency, so the first matches are the common ones.
+    const exact = [];
+    const starts = [];
     for (const row of idx) {
       const w = row[0];
-      if (w === query) starts.unshift(row);
-      else if (w.startsWith(query)) starts.push(row);
-      else if (w.includes(query) && contains.length < limit) contains.push(row);
-      else if (query.length >= 4 && levenshtein(w, query) <= 1 && fuzzy.length < 8) fuzzy.push(row);
-      if (starts.length > limit * 2) break;
+      if (!w.startsWith(query)) continue;
+      if (w === query) exact.push(row);
+      else if (starts.length < limit) starts.push(row);
+      if (starts.length >= limit) break;
     }
-    return starts.concat(contains, fuzzy).slice(0, limit);
+
+    let out = exact.concat(starts);
+    if (out.length < limit && query.length >= 3) {
+      const seen = new Set(out.map((r) => r[0]));
+      for (const row of idx) {
+        const w = row[0];
+        if (seen.has(w) || !w.includes(query)) continue;
+        out.push(row);
+        seen.add(w);
+        if (out.length >= limit) break;
+      }
+    }
+
+    // Typo tolerance, bounded: only similar lengths, most common first.
+    if (out.length < 6 && query.length >= 4) {
+      const seen = new Set(out.map((r) => r[0]));
+      let tried = 0;
+      for (const row of idx) {
+        const w = row[0];
+        if (w[0] !== query[0] || Math.abs(w.length - query.length) > 1) continue;
+        if (++tried > 8000) break;
+        if (seen.has(w) || slip(w, query) > 1) continue;
+        out.push(row);
+        seen.add(w);
+        if (out.length >= limit) break;
+      }
+    }
+    return out;
+  }
+
+  /** Edit distance that also counts a swapped pair as one slip ("braev" -> "brave"). */
+  function slip(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    const m = a.length, n = b.length;
+    let prev2 = null, prev = Array.from({ length: n + 1 }, (_, i) => i);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) {
+        let best = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          best = Math.min(best, prev2[j - 2] + 1);
+        }
+        cur[j] = best;
+      }
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[n];
   }
 
   function levenshtein(a, b) {
@@ -579,7 +646,7 @@ const L = (() => {
   }
 
   return {
-    state, save, BADGES, LEVEL_STEP,
+    state, save, BADGES, LEVEL_STEP, surfaceError,
     util: { todayKey, esc, debounce, shuffle, pick, clamp, posClass, levenshtein },
     levelInfo, addXp, checkBadges, renderXp,
     toast, modal, confetti,

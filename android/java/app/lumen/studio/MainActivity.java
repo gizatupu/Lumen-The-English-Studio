@@ -8,8 +8,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -32,6 +35,8 @@ public class MainActivity extends Activity {
 
     private static final String HOST = "lumen.local";
     private static final String ORIGIN = "https://" + HOST + "/";
+    private static final String HOME = ORIGIN + "index.html";
+    private static final String FALLBACK = "file:///android_asset/offline.html";
     private static final String PAPER_LIGHT = "#F7F2E7";
     private static final String PAPER_DARK = "#14130F";
 
@@ -55,11 +60,20 @@ public class MainActivity extends Activity {
 
     private WebView web;
 
-    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        applySystemBars(false);
+        mountWebView();
+        if (state != null) {
+            web.restoreState(state);
+        } else {
+            web.loadUrl(HOME);
+        }
+    }
 
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    private void mountWebView() {
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -72,32 +86,17 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setUseWideViewPort(false);
         s.setLoadWithOverviewMode(false);
+        s.setDefaultTextEncodingName("utf-8");
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) s.setSafeBrowsingEnabled(false);
 
         web.setBackgroundColor(Color.parseColor(PAPER_LIGHT));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.addJavascriptInterface(new Shell(), "LumenAndroid");
-
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return serve(request.getUrl());
-            }
-
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return openOutside(request.getUrl());
-            }
-        });
-
+        web.setWebViewClient(new StudioClient());
         setContentView(web);
-        applySystemBars(false);
-        if (state != null) {
-            web.restoreState(state);
-        } else {
-            web.loadUrl(ORIGIN + "index.html");
-        }
     }
 
     /** Maps lumen.local paths onto the www folder inside the APK assets. */
@@ -119,18 +118,15 @@ public class MainActivity extends Activity {
         String ext = path.substring(path.lastIndexOf('.') + 1).toLowerCase();
         String mime = MIME.get(ext);
         if (mime == null) mime = "application/octet-stream";
-        String encoding = mime.startsWith("text/") || mime.endsWith("json") || mime.endsWith("javascript") ? "utf-8" : null;
-        int code = 200;
-        String reason = "OK";
+        boolean textual = mime.startsWith("text/") || mime.endsWith("json") || mime.endsWith("javascript");
         Map<String, String> headers = new HashMap<>();
         headers.put("Cache-Control", ext.equals("html") ? "no-cache" : "max-age=86400");
-        return new WebResourceResponse(mime, encoding, code, reason, headers, in);
+        return new WebResourceResponse(mime, textual ? "utf-8" : null, 200, "OK", headers, in);
     }
 
     private InputStream open(String path) {
-        String name = "www" + path;
         try {
-            return getAssets().open(name);
+            return getAssets().open("www" + path);
         } catch (FileNotFoundException missing) {
             return null;
         } catch (IOException io) {
@@ -175,6 +171,41 @@ public class MainActivity extends Activity {
         if (web != null) web.setBackgroundColor(color);
     }
 
+    private class StudioClient extends WebViewClient {
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            return serve(request.getUrl());
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            return openOutside(request.getUrl());
+        }
+
+        @Override
+        public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+            if (request.isForMainFrame()) view.loadUrl(FALLBACK);
+        }
+
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            // The renderer died, usually under memory pressure. Rebuild instead of dying with it.
+            if (view != web) return true;
+            ViewGroup parent = (ViewGroup) view.getParent();
+            if (parent != null) parent.removeView(view);
+            view.destroy();
+            web = null;
+            getWindow().getDecorView().post(new Runnable() {
+                @Override
+                public void run() {
+                    mountWebView();
+                    web.loadUrl(HOME);
+                }
+            });
+            return true;
+        }
+    }
+
     /** Small surface the web app can call to keep the window chrome in sync. */
     private class Shell {
         @JavascriptInterface
@@ -195,6 +226,18 @@ public class MainActivity extends Activity {
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    protected void onPause() {
+        if (web != null) web.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
     }
 
     @Override

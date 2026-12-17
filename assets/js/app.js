@@ -289,7 +289,7 @@
     L.register("notebook", notebook);
 
     const view = document.getElementById("view");
-    view.innerHTML = `<div style="padding:60px 0;text-align:center">
+    view.innerHTML = `<div id="boot-splash" style="padding:60px 0;text-align:center">
       <div style="font-family:var(--font-display);font-size:34px;letter-spacing:-.03em">Lumen</div>
       <p class="small muted" style="margin-top:8px">lighting the lexicon…</p>
       <div class="loading-bar" style="max-width:240px;margin:20px auto"><i></i></div>
@@ -304,6 +304,19 @@
     window.addEventListener("hashchange", L.render);
     if (!location.hash) location.hash = "#/home";
     L.render();
+
+    // If the first screen never paints, say so instead of staring at a spinner.
+    setTimeout(() => {
+      const splash = document.getElementById("boot-splash");
+      if (!splash) return;
+      splash.innerHTML = `<div style="font-family:var(--font-display);font-size:30px;letter-spacing:-.03em">Still loading</div>
+        <p class="small muted" style="margin-top:10px">This is taking longer than it should. Check your connection and try again.</p>
+        <button class="btn btn-primary" style="margin-top:18px" onclick="location.reload()">Reload</button>`;
+    }, 15000);
+
+    // Warm the search index while the reader is busy, so the first keystroke is instant.
+    const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+    idle(() => L.loadIndex().catch(() => {}), { timeout: 5000 });
   }
 
   document.addEventListener("DOMContentLoaded", boot);

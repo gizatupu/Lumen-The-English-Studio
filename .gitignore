@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .agent_tmp/
-android/assets/
+android/assets/www/
 android/build/
 *.jks
 *.idsig
