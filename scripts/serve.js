@@ -31,6 +31,7 @@ const TYPES = {
   ".mp3": "audio/mpeg",
   ".txt": "text/plain; charset=utf-8",
   ".webmanifest": "application/manifest+json",
+  ".apk": "application/vnd.android.package-archive",
 };
 const COMPRESSIBLE = new Set([".html", ".css", ".js", ".json", ".svg", ".txt", ".webmanifest"]);
 
