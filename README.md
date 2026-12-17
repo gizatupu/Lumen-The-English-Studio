@@ -10,11 +10,14 @@ games and a personal notebook — all in one static app with no build step.
 
 ```bash
 npm start                 # http://localhost:12000  (node, no dependencies)
-python3 serve.py          # same thing in Python
+npm test                  # headless Chromium: every tab clickable and rendering
+PORT=3000 npm start       # any port
+python3 serve.py          # same server in Python
 ```
 
-Both servers gzip the JSON/CSS/JS and cache the data shards; `PORT=3000 npm start` moves
-the port. Any static file server works too — there is no build step.
+Both servers gzip JSON/CSS/JS, send ETags so a reload is a 304, revalidate code on every
+load and cache the data shards for a week. Any static file server works too — there is no
+build step.
 
 ## What is inside
 

@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
- * Static server for Lumen: gzip for text payloads, long-lived caching for the data
- * shards, no-cache for the shell. Dependency-free, mirrors serve.py.
+ * Static server for Lumen: gzip for text payloads, ETag revalidation for code, long
+ * caching for data shards. Dependency-free, mirrors serve.py.
+ *
+ *   npm start            # http://localhost:12000
+ *   PORT=3000 npm start
  */
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -58,6 +61,8 @@ const server = createServer((req, res) => {
 
   const file = found ?? join(ROOT, "index.html");
   const ext = extname(file).toLowerCase();
+  const stat = statSync(file);
+  const etag = `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
   const type = TYPES[ext] || "application/octet-stream";
   const gzip = COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
 
@@ -70,6 +75,13 @@ const server = createServer((req, res) => {
     "Access-Control-Allow-Origin": "*",
     Vary: "Accept-Encoding",
   };
+  headers.ETag = etag;
+  headers["Last-Modified"] = stat.mtime.toUTCString();
+
+  if (req.headers["if-none-match"] === etag) {
+    res.writeHead(304, { ETag: etag, "Cache-Control": headers["Cache-Control"] }).end();
+    return;
+  }
   if (gzip) headers["Content-Encoding"] = "gzip";
 
   res.writeHead(200, headers);
@@ -84,6 +96,25 @@ const server = createServer((req, res) => {
   else stream.pipe(res);
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`Lumen running at http://localhost:${PORT}`);
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(`\n  Port ${PORT} is already in use.`);
+    console.error(`  Lumen may already be running: http://localhost:${PORT}`);
+    console.error(`  Or pick another port:  PORT=3000 npm start\n`);
+    process.exit(1);
+  }
+  throw err;
 });
+
+server.listen(PORT, HOST, () => {
+  console.log(`\n  Lumen — the English studio`);
+  console.log(`  http://localhost:${PORT}\n`);
+  console.log(`  dictionary · thesaurus · similes · lessons · spelling bee`);
+  console.log(`  press Ctrl+C to stop\n`);
+});
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => {
+    server.close(() => process.exit(0));
+  });
+}

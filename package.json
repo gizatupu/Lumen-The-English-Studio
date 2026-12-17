@@ -2,12 +2,13 @@
   "name": "lumen-english-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Lumen — an illustrated dictionary, thesaurus, similes and learning studio for English.",
+  "description": "Lumen \u2014 an illustrated dictionary, thesaurus, similes and learning studio for English.",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.js",
     "serve": "node scripts/serve.js",
-    "verify:apk": "python3 android/verify.py"
+    "verify:apk": "python3 android/verify.py",
+    "test": "python3 scripts/smoke.py"
   },
   "engines": {
     "node": ">=18"
