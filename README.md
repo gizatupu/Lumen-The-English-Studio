@@ -9,11 +9,12 @@ games and a personal notebook — all in one static app with no build step.
 ## Run it
 
 ```bash
-python3 serve.py          # http://localhost:12000
+npm start                 # http://localhost:12000  (node, no dependencies)
+python3 serve.py          # same thing in Python
 ```
 
-Any static file server works; `serve.py` adds gzip and long-lived caching for the data
-shards.
+Both servers gzip the JSON/CSS/JS and cache the data shards; `PORT=3000 npm start` moves
+the port. Any static file server works too — there is no build step.
 
 ## What is inside
 
