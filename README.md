@@ -28,6 +28,11 @@ the port. Any static file server works too — there is no build step.
 
 Everything is client-side: no accounts, no server state, progress lives in `localStorage`.
 
+## Smoke test
+`python3 scripts/smoke.py` drives headless Chromium through the real app: it hit-tests every
+nav link (so a full-screen overlay that swallows clicks fails the run), checks that each tab
+renders, and confirms the search dropdown answers. Run it after touching the shell or CSS.
+
 ## Keeping it responsive
 
 - Search walks the frequency-ordered index and stops at the first good matches; typo
@@ -71,7 +76,7 @@ origin so `fetch`, `localStorage` and the clipboard behave exactly as they do on
 adb install -r Lumen.apk        # or copy the file to the phone and tap it
 ```
 
-- package `app.lumen.studio`, version 1.1, `minSdk 21`, `targetSdk 34`, ~9 MB
+- package `app.lumen.studio`, version 1.3, `minSdk 21`, `targetSdk 34`, ~9 MB
 - bundled assets: the site, all 68k entries, the enrichment shards and self-hosted fonts
 - the hardware back button walks the in-app history; links to other sites open in the browser
 - a failed first paint shows a retry page instead of a blank screen, and a dead renderer is rebuilt
